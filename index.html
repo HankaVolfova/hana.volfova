@@ -142,14 +142,21 @@ button{font:inherit;color:inherit}
 .u-photo{margin:0;pointer-events:none}
 .u-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:saturate(.82) contrast(1.03) brightness(.96) drop-shadow(0 0 1.5px rgba(38,28,42,.9));-webkit-mask-image:radial-gradient(ellipse 50% 62% at 50% 34%,#000 56%,rgba(0,0,0,.55) 78%,transparent 100%);mask-image:radial-gradient(ellipse 50% 62% at 50% 34%,#000 56%,rgba(0,0,0,.55) 78%,transparent 100%)}
 .u-photo::before{content:"";position:absolute;inset:6% 4% 10%;background:radial-gradient(50% 50% at 50% 42%,rgba(140,30,127,.26),rgba(140,30,127,.08) 60%,transparent 80%);filter:blur(14px);z-index:-1}
-@media (min-width:861px){
-  .u-photo{position:absolute;right:5%;bottom:0;height:86%;max-height:32.5rem;aspect-ratio:1203/1600;z-index:0}
-  .unified>:not(.u-photo){position:relative;z-index:1;max-width:62%}
-  .unified .u-data{max-width:62%}
+@media (min-width:640px){
+  .u-photo{position:absolute;right:5%;bottom:0;height:min(84%,30rem);aspect-ratio:1203/1600;z-index:0}
+  .unified>:not(.u-photo){position:relative;z-index:1;max-width:60%}
+  .unified .u-data{max-width:58%}
 }
-@media (max-width:860px){
-  .u-photo{position:relative;width:min(64%,250px);margin:0 auto -10px;aspect-ratio:1203/1600;z-index:0}
-  .unified{overflow:visible}
+@media (min-width:640px) and (max-width:999px){
+  .unified{min-height:30rem}
+  .u-photo{right:3%;height:min(78%,24rem)}
+  .unified .tt{font-size:clamp(2.4rem,5.6vw,3.6rem)}
+}
+@media (max-width:639px){
+  .unified{display:grid;grid-template-columns:minmax(0,1fr) min(40%,150px);column-gap:14px;row-gap:22px}
+  .u-photo{position:relative;grid-column:2;grid-row:1;width:100%;margin:0;aspect-ratio:1203/1600;z-index:0}
+  .u-top{grid-column:1;grid-row:1;align-self:end;white-space:nowrap;font-size:.8rem}
+  .unified h1,.unified .u-data{grid-column:1/-1}
 }
 .world{position:relative;padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column}
 .wc{display:flex;flex-direction:column;height:100%}
@@ -200,7 +207,7 @@ button{font:inherit;color:inherit}
     <div class="glow" aria-hidden="true"></div>
     <div class="col stage" id="stage">
       <div class="box unified">
-        <figure class="u-photo"><img src="img/hana-portret-1600.webp" srcset="img/hana-portret-800.webp 601w, img/hana-portret-1600.webp 1203w" sizes="(min-width: 861px) 380px, 260px" alt="Hana Volfová" width="1203" height="1600" fetchpriority="high" decoding="async"></figure>
+        <figure class="u-photo"><img src="img/hana-portret-1600.webp" srcset="img/hana-portret-800.webp 601w, img/hana-portret-1600.webp 1203w" sizes="(min-width: 640px) 360px, 150px" alt="Hana Volfová" width="1203" height="1600" fetchpriority="high" decoding="async"></figure>
         <div class="u-top"><span>Vedení · výuka · výzkum</span></div>
         <h1><span class="nm"><small>Ing.</small>Hana Volfová<small>Ph.D.</small></span><span class="tt">Dva světy,<br><em>jedna expertíza</em></span></h1>
         <div class="u-data"><p>Vysokou školu znám z vedení týmu i z výuky. Umím převést strategii do konkrétních projektů, domluvit se s lidmi napříč školou a dotáhnout s nimi změny do praxe.</p></div>
