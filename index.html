@@ -137,7 +137,7 @@ button{font:inherit;color:inherit}
 .u-data dd{margin:0;font:400 clamp(1.05rem,1.4vw,1.25rem)/1.4 var(--serif)}
 .unified{position:relative}
 .u-photo{margin:0;pointer-events:none}
-.u-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:saturate(.82) contrast(1.03) brightness(.96);-webkit-mask-image:linear-gradient(180deg,#000 48%,rgba(0,0,0,.6) 70%,transparent 94%),linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 48%,rgba(0,0,0,.6) 70%,transparent 94%),linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%);mask-composite:intersect}
+.u-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:saturate(.82) contrast(1.03) brightness(.96) drop-shadow(0 0 1.5px rgba(38,28,42,.9));-webkit-mask-image:linear-gradient(180deg,#000 48%,rgba(0,0,0,.6) 70%,transparent 94%),linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 48%,rgba(0,0,0,.6) 70%,transparent 94%),linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%);mask-composite:intersect}
 .u-photo::before{content:"";position:absolute;inset:8% 0 0;background:radial-gradient(48% 46% at 52% 40%,rgba(140,30,127,.55),rgba(140,30,127,.16) 55%,transparent 75%);filter:blur(6px);z-index:-1}
 @media (min-width:861px){
   .u-photo{position:absolute;right:4%;bottom:0;height:88%;aspect-ratio:1203/1600;z-index:0}
