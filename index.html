@@ -1431,7 +1431,7 @@ function openProject(slug) {
   if (card) card.style.viewTransitionName = 'proj';
   const t = vt(() => {
     if (card) card.style.viewTransitionName = '';
-    render(slug); site.hidden = true; det.hidden = false;
+    render(slug); site.hidden = true; det.hidden = false; { const k = document.getElementById('kontakt'); if (k) k.hidden = true; }
     $('.d-hero .pv', det).style.viewTransitionName = 'proj';
     scrollTo({ top: 0, behavior: 'instant' }); $('#dT').focus({ preventScroll: true });
   });
@@ -1444,7 +1444,7 @@ function closeProject(target) {
   if (dm && !target) dm.style.viewTransitionName = 'proj';
   const t = vt(() => {
     if (dm) dm.style.viewTransitionName = '';
-    det.hidden = true; site.hidden = false;
+    det.hidden = true; site.hidden = false; { const k = document.getElementById('kontakt'); if (k) k.hidden = false; }
     const el = target && document.getElementById(target);
     if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
     else if (y != null) scrollTo({ top: y, behavior: 'instant' });
