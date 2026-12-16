@@ -293,23 +293,23 @@ html:not(.hw-on) .hw-it::before{opacity:.6;transform:none}
       <div class="hw-kws" aria-hidden="true"><span class="hw-kw on" data-i="0">směr</span><span class="hw-kw" data-i="1">řešení</span><span class="hw-kw" data-i="2">souvislosti</span><span class="hw-kw" data-i="3">kreativita</span><span class="hw-kw kwp" data-i="4">potenciál</span></div></div>
     <ol class="hw-list">
       <li class="hw-it on" data-i="0">
-        <h3><button type="button" class="hw-btn" aria-expanded="true" aria-controls="hw-b0"><span class="hw-kw-s">směr</span>Ujasním směr a najdu pro něj podporu.</button></h3>
+        <h3><div class="hw-btn" role="button" tabindex="0" aria-expanded="true" aria-controls="hw-b0"><span class="hw-kw-s">směr</span>Ujasním směr a najdu pro něj podporu.</div></h3>
         <div class="hw-body" id="hw-b0"><div><p>Než se pustíme do práce, chci vědět, kam míříme a proč. Ptám se lidí, kterých se to týká, z jejich pohledů skládám směr a převádím ho do konkrétních kroků. Dbám na to, aby v něm své místo našli tým, vedení školy i partneři. Tak vznikala i strategie ŠAVŠ 2035, kterou jsem tvořila v tandemu s oběma kvestorkami, které se během projektu vystřídaly.</p></div></div>
       </li>
       <li class="hw-it" data-i="1">
-        <h3><button type="button" class="hw-btn" aria-expanded="false" aria-controls="hw-b1"><span class="hw-kw-s">řešení</span>Dávám podobu věcem, které zatím nikdo nedefinoval.</button></h3>
+        <h3><div class="hw-btn" role="button" tabindex="0" aria-expanded="false" aria-controls="hw-b1"><span class="hw-kw-s">řešení</span>Dávám podobu věcem, které zatím nikdo nedefinoval.</div></h3>
         <div class="hw-body" id="hw-b1"><div><p>Baví mě začínat ve chvíli, kdy je pojmenovaná potřeba, ale řešení se teprve hledá. Zapojím lidi, kteří mají k věci co říct, dávám prostor jejich nápadům a skládám z nich celek. Tvůrčí proces vedu, dokud nápad nedostane konkrétní podobu, na kterou se dá navázat.</p></div></div>
       </li>
       <li class="hw-it" data-i="2">
-        <h3><button type="button" class="hw-btn" aria-expanded="false" aria-controls="hw-b2"><span class="hw-kw-s">souvislosti</span>Myslím koncepčně a vidím, co může fungovat společně.</button></h3>
+        <h3><div class="hw-btn" role="button" tabindex="0" aria-expanded="false" aria-controls="hw-b2"><span class="hw-kw-s">souvislosti</span>Myslím koncepčně a vidím, co může fungovat společně.</div></h3>
         <div class="hw-body" id="hw-b2"><div><p>Přemýšlím v souvislostech. Když řeším značku školy, zajímá mě i to, co slibuje uchazečům a jakou zkušenost s ní pak mají partneři. Když hledám partnera pro výuku, přemýšlím, co jeho zapojení umožní studentům a proč má smysl i pro něj.</p></div></div>
       </li>
       <li class="hw-it" data-i="3">
-        <h3><button type="button" class="hw-btn" aria-expanded="false" aria-controls="hw-b3"><span class="hw-kw-s">kreativita</span>Tvořím ve velmi odlišných světech.</button></h3>
+        <h3><div class="hw-btn" role="button" tabindex="0" aria-expanded="false" aria-controls="hw-b3"><span class="hw-kw-s">kreativita</span>Tvořím ve velmi odlišných světech.</div></h3>
         <div class="hw-body" id="hw-b3"><div><p>Přepínání mezi různými činnostmi a obory mě baví, udržuje mě v kreativitě i ve střehu. Dělám rebranding vysoké školy a zároveň stavím značku univerzitního hokejového týmu. Připravuji výuku, ve které si studenti hned v prvním týdnu semestru založí fiktivní firmu a celý semestr pro ni budují business plán. A stejně samozřejmě objednám catering na akci, naplánuji praktikanty na další semestr nebo sestavím rozpočet na celý rok. Co se naučím v jednom světě, často využiju v jiném.</p></div></div>
       </li>
       <li class="hw-it" data-i="4">
-        <h3><button type="button" class="hw-btn" aria-expanded="false" aria-controls="hw-b4"><span class="hw-kw-s">potenciál</span>Vidím potenciál.</button></h3>
+        <h3><div class="hw-btn" role="button" tabindex="0" aria-expanded="false" aria-controls="hw-b4"><span class="hw-kw-s">potenciál</span>Vidím potenciál.</div></h3>
         <div class="hw-body" id="hw-b4"><div><p>Všímám si, co komu jde a co v sobě člověk má, i když to sám ještě nevidí. Lidem v týmu dávám příležitost zkusit něco náročnějšího, studenty nechávám jejich cestu vyzkoušet. Rozvoj lidí je pro mě priorita. Právě díky němu mohou růst i projekty, které děláme společně.</p></div></div>
       </li>
     </ol>
@@ -993,6 +993,9 @@ html.tl-on .tl:not(.in) .tlb{transform:scaleX(0)}
 .ct-go{grid-column:2;align-self:end;margin-top:14px;font-size:.95rem;font-weight:500;color:var(--ach)}
 .ct-go i{font-style:normal;display:inline-block;transition:transform .4s}.ct-li:hover .ct-go i{transform:translate(3px,-3px)}
 @media (max-width:860px){.ct-g{grid-template-columns:minmax(0,1fr)}}
+.ed-on.scene .stage.u-front .world{pointer-events:none}
+.ed-on.scene .stage:not(.u-front) .unified{pointer-events:none!important}
+.ed-on.scene .unified,.ed-on.scene .unified *:not(.u-photo):not(.u-photo *),.ed-on.ring-on .rc{pointer-events:auto!important}
 .ed-on [data-ed]{outline:1px dashed rgba(217,155,207,.45);outline-offset:3px;border-radius:2px;cursor:text}
 .ed-on [data-ed]:hover{outline-color:var(--ach)}
 .ed-on [data-ed]:focus{outline:2px solid var(--ach);background:rgba(140,30,127,.12)}
@@ -1045,6 +1048,7 @@ function scene() {
   const st = stage.style;
   st.setProperty('--lx', lx.toFixed(2) + 'px'); st.setProperty('--rx', rx.toFixed(2) + 'px');
   st.setProperty('--u', u.toFixed(3)); st.setProperty('--s', s.toFixed(3));
+  stage.classList.toggle('u-front', u > .5);
   const H = stage.offsetHeight, k = io(seg(p, .05, .3));
   const uni = $('.unified', stage), dv = $('.u-data', uni), y0 = uni.offsetTop + dv.offsetTop;
   st.setProperty('--dy', (y0 + (H / 2 - y0) * k).toFixed(2) + 'px');
@@ -1084,6 +1088,7 @@ $$('.rv').forEach(el => rvObs.observe(el));
   };
   const goTo = i => { const tot = sec.offsetHeight - innerHeight; scrollTo({ top: sec.getBoundingClientRect().top + scrollY + tot * ((i + .5) / N), behavior: RM.matches ? 'instant' : 'smooth' }); };
   its.forEach((it, i) => $('.hw-btn', it).addEventListener('click', () => { if (on) goTo(i); }));
+  its.forEach(it => $('.hw-btn', it).addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.isContentEditable && !document.documentElement.classList.contains('ed-on')) { e.preventDefault(); e.currentTarget.click(); } }));
   const mode = () => { on = !RM.matches; html.classList.toggle('hw-on', on); if (!on) { its.forEach(it => { it.classList.add('on'); $('.hw-btn', it).setAttribute('aria-expanded', 'true'); }); cur = -1; } else { cur = -1; tick(); } };
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
   RM.addEventListener('change', mode);
@@ -1668,7 +1673,7 @@ addEventListener('beforeprint', () => document.querySelectorAll('details.cr').fo
 
 /* ---- Režim úprav (skrytý): Alt+Shift+E nebo ?upravy ---- */
 (() => {
-  const KEY = 'hv-edits', SEL = 'main p, main h2, main h3, main li, main summary b, main summary small, main .hw-btn, main .od-t b, main .od-t span, main .od-rt b, main .od-rt span, main .pv b, main .ct-who b, main .ct-who small, #det p, #det h3, #det li, #det .od-t b, #det .od-t span, #det .od-rt span, #det .od-big p, #det .od-note, #det .od-cmp small';
+  const KEY = 'hv-edits', SEL = 'main p, main h2, main h3, main li, main summary b, main summary small, main .unified .tt, main .u-top span, #kontakt h2, #kontakt p, #kontakt b, #kontakt small, main .od-t b, main .od-t span, main .od-rt b, main .od-rt span, main .pv b, main .ct-who b, main .ct-who small, #det p, #det h3, #det li, #det .od-t b, #det .od-t span, #det .od-rt span, #det .od-big p, #det .od-note, #det .od-cmp small';
   let on = false, bar, edits = [];
   try { edits = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch (e) {} };
