@@ -420,8 +420,8 @@ a.pc:hover .pv{filter:brightness(1.06)}
 .ring-on .ring-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:calc(var(--hdr) + clamp(14px,3vh,36px))}
 .ring-on .ring-head{margin-bottom:0}
 .ring-on .ring-head p:not(.k){display:none}
-.ring-on .ring-stage{position:relative;perspective:1700px;perspective-origin:50% 45%}
-.ring-on .ring{--W:min(29.4rem,78vw);--H:min(35rem,calc(100svh - var(--hdr) - 220px));position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);margin:calc(var(--H) / -2) 0 0 calc(var(--W) / -2);display:block;transform-style:preserve-3d;will-change:transform}
+.ring-on .ring-stage{position:relative;perspective:2300px;perspective-origin:50% 45%}
+.ring-on .ring{--W:min(29.4rem,78vw);--H:clamp(20rem,calc(100svh - var(--hdr) - 260px),31rem);position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);margin:calc(var(--H) / -2) 0 0 calc(var(--W) / -2);display:block;transform-style:preserve-3d;will-change:transform}
 .ring-on .rc{position:absolute;inset:0;transform:rotateY(var(--a)) translateZ(var(--R));backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:var(--o,1);transition:opacity .35s,box-shadow .5s,border-color .5s;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
 .ring-on .rc.front{border-color:rgba(217,155,207,.45);box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(140,30,127,.35),0 0 60px -10px rgba(140,30,127,.55)}
 .ring-on .rc:not(.front){pointer-events:none}
@@ -1125,7 +1125,7 @@ $$('.rv').forEach(el => rvObs.observe(el));
   };
   window.ringFocus = c => { if (on) goTo(cards.indexOf(c), false); };
   const mode = () => {
-    on = !RM.matches;
+    on = !RM.matches && innerHeight >= 640 && innerWidth >= 520;
     html.classList.toggle('ring-on', on);
     if (!on) { ring.style.transform = ''; cards.forEach(c => { c.tabIndex = 0; c.classList.remove('front'); }); return; }
     layout(); tick();
@@ -1134,7 +1134,7 @@ $$('.rv').forEach(el => rvObs.observe(el));
   $('#rNext').addEventListener('click', () => goTo(Math.min(N - 1, cur + 1), true));
   ring.addEventListener('focusin', e => { const c = e.target.closest('.rc'); if (c && on && !c.classList.contains('front')) goTo(cards.indexOf(c), false); });
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
-  addEventListener('resize', () => { layout(); tick(); });
+  addEventListener('resize', () => { const was = on; mode(); if (was !== on && !on) ring.style.transform = ''; });
   RM.addEventListener('change', mode);
   addEventListener('beforeprint', () => { on = false; html.classList.remove('ring-on'); });
   addEventListener('afterprint', mode);
