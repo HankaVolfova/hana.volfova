@@ -1770,10 +1770,10 @@ addEventListener('beforeprint', () => document.querySelectorAll('details.cr').fo
 
 /* Czech typography: keep one-letter prepositions and conjunctions with the next word */
 window.czNbsp = function (root) {
-  const re = /(^|[\s(„“\u00a0])([kKsSvVzZoOuUaAiI])[ \t\n]+(?=\S)/g;
+  const re = /(^|[\s(„“\u00a0])([kKsSvVzZoOuUaAiI]|[vVzZkKsS]e|[nN]a|[dD]o|[oO]d|[pP]o|[zZ]a)[ \t\n]+(?=\S)/g;
   const w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest('script,style,textarea,code,[contenteditable="true"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
-  nodes.forEach(n => { let t = n.nodeValue, o; do { o = t; t = t.replace(re, '$1$2\u00a0'); } while (t !== o); t = t.replace(/(^|[\s(„“\u00a0])([kKsSvVzZoOuUaAiI])[ \t\n]+$/, '$1$2\u00a0'); if (t !== n.nodeValue) n.nodeValue = t; });
+  nodes.forEach(n => { let t = n.nodeValue, o; do { o = t; t = t.replace(re, '$1$2\u00a0'); } while (t !== o); t = t.replace(/(^|[\s(„“\u00a0])([kKsSvVzZoOuUaAiI])[ \t\n]+$/, '$1$2\u00a0'); t = t.replace(/(\d)[ \t\n]+(?=\d{3}\b)/g, '$1\u00a0').replace(/(\d)[ \t\n]+(?=(Kč|%|mil\.|tis\.|let|dní|diváků|studentů|praktikantů))/g, '$1\u00a0').replace(/(\d{1,2}\.)[ \t\n]+(?=\d{1,2}\.)/g, '$1\u00a0'); if (t !== n.nodeValue) n.nodeValue = t; });
 };
 czNbsp(document.body);
 addEventListener('load', () => czNbsp(document.body));
