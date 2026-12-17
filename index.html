@@ -85,7 +85,10 @@ html[data-theme="light"] .rk-b i{background:rgba(30,22,34,.2)}
 html[data-theme="light"] .pub+.pub{border-top-color:rgba(30,22,34,.08)}
 html[data-theme="light"] .amb img{filter:grayscale(1) contrast(1.02) brightness(1.15)}
 html[data-theme="light"] .amb.in{opacity:calc(var(--ao,.3) * .55)}
-html[data-theme="light"] .u-photo img{filter:saturate(.9) contrast(1.02) drop-shadow(0 0 1px rgba(80,50,80,.35))}
+html[data-theme="light"] .u-photo{overflow:hidden;border-radius:6px;background:radial-gradient(90% 70% at 50% 30%,#F4E4EF 0%,#E7CCE0 55%,#D8B3CF 100%);box-shadow:0 30px 60px -40px rgba(90,30,80,.45)}
+html[data-theme="light"] .u-photo::before{display:none}
+@media (min-width:640px){html[data-theme="light"] .u-photo{border-radius:6px 6px 0 0}}
+html[data-theme="light"] .u-photo img{filter:saturate(.92) contrast(1.02);-webkit-mask-image:none;mask-image:none;object-fit:cover;object-position:50% 100%}
 html[data-theme="light"] .d-ph figure::after,html[data-theme="light"] .mp-ph figure::after{background:linear-gradient(180deg,rgba(140,30,127,.08),rgba(140,30,127,.1))}
 html[data-theme="light"] .hw-kw{filter:none}
 html[data-theme="light"] .unified .nm{background:linear-gradient(100deg,#7A1A6F,#A8329A 60%,#8C1E7F);-webkit-background-clip:text;background-clip:text}
