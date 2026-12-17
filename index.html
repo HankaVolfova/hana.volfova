@@ -66,8 +66,32 @@ button{font:inherit;color:inherit}
 .pp .lead2{margin-top:10px;color:var(--tx2);font:400 1.1rem/1.5 var(--serif)}
 .pp dl{margin:0;display:grid;gap:14px}
 .pp dt{font-size:.85rem;color:var(--mut)}.pp dd{margin:2px 0 0;color:var(--tx2)}
+
+/* ===== světlý vzhled ===== */
+.hdr-r{display:flex;align-items:center;gap:10px;order:3}
+.hdr .col>.nav{margin-left:auto}
+.thm{width:40px;height:40px;border:1px solid var(--ln2);border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;font-size:1rem;line-height:1;color:var(--tx);transition:background .3s,border-color .3s}
+.thm:hover{border-color:var(--ach)}
+.thm-l{display:none}html[data-theme="light"] .thm-d{display:none}html[data-theme="light"] .thm-l{display:block}
+html[data-theme="light"]{color-scheme:light;--bg:#F7F2EE;--bg2:#F1E9E5;--sf:#FFFFFF;--sf2:#F6EDF2;--tx:#1E1622;--tx2:#3D3140;--mut:#6F6372;--ln:rgba(30,22,34,.12);--ln2:rgba(30,22,34,.22);--ac:#8C1E7F;--ach:#9E2C90}
+html[data-theme="light"] .hdr.sc{background:rgba(247,242,238,.86)}
+html[data-theme="light"] .d-bar{background:rgba(247,242,238,.92)}
+@media (max-width:1080px){html[data-theme="light"] .nav{background:rgba(247,242,238,.98)}}
+html[data-theme="light"] .box{box-shadow:0 40px 80px -48px rgba(60,30,60,.28)}
+html[data-theme="light"] .od-big b{background:linear-gradient(100deg,#1E1622 10%,#8C1E7F 55%,#B0479F);-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] .od-rt b,html[data-theme="light"] .od-t b{background:linear-gradient(100deg,#1E1622,#8C1E7F);-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] .od-cmp .cb,html[data-theme="light"] .rk-b{background:rgba(30,22,34,.07)}
+html[data-theme="light"] .rk-b i{background:rgba(30,22,34,.2)}
+html[data-theme="light"] .pub+.pub{border-top-color:rgba(30,22,34,.08)}
+html[data-theme="light"] .amb img{filter:grayscale(1) contrast(1.02) brightness(1.15)}
+html[data-theme="light"] .amb.in{opacity:calc(var(--ao,.3) * .55)}
+html[data-theme="light"] .u-photo img{filter:saturate(.9) contrast(1.02) drop-shadow(0 0 1px rgba(80,50,80,.35))}
+html[data-theme="light"] .d-ph figure::after,html[data-theme="light"] .mp-ph figure::after{background:linear-gradient(180deg,rgba(140,30,127,.08),rgba(140,30,127,.1))}
+html[data-theme="light"] .hw-kw{filter:none}
+html[data-theme="light"] .unified .nm{background:linear-gradient(100deg,#7A1A6F,#A8329A 60%,#8C1E7F);-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] ::selection{color:#fff}
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('hv-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Přeskočit na obsah</a>
@@ -100,7 +124,8 @@ button{font:inherit;color:inherit}
 <header class="hdr" id="hdr">
   <div class="col">
     <a class="brand" href="#o-mne"><i aria-hidden="true"></i>Hana Volfová</a>
-    <button class="mb" id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
+    <div class="hdr-r"><button class="thm" id="thm" type="button" aria-label="Přepnout světlý a tmavý vzhled"><span class="thm-d" aria-hidden="true">☾</span><span class="thm-l" aria-hidden="true">☀</span></button>
+    <button class="mb" id="mb" aria-expanded="false" aria-controls="nav">Menu</button></div>
     <nav class="nav" id="nav" aria-label="Hlavní navigace">
       <ul>
         <li><a href="#o-mne">O mně</a></li>
@@ -154,7 +179,6 @@ button{font:inherit;color:inherit}
 @media (max-width:639px){
   .unified{display:grid;grid-template-columns:minmax(0,1fr) min(40%,150px);column-gap:14px;row-gap:22px}
   .u-photo{position:relative;grid-column:2;grid-row:1;width:100%;margin:0;aspect-ratio:1203/1600;z-index:0}
-  .u-top{grid-column:1;grid-row:1;align-self:end;white-space:nowrap;font-size:.8rem}
   .unified h1,.unified .u-data{grid-column:1/-1}
 }
 .world{position:relative;padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column}
@@ -207,8 +231,7 @@ button{font:inherit;color:inherit}
     <div class="col stage" id="stage">
       <div class="box unified">
         <figure class="u-photo"><img src="img/hana-portret-1600.webp" srcset="img/hana-portret-800.webp 601w, img/hana-portret-1600.webp 1203w" sizes="(min-width: 640px) 360px, 150px" alt="Hana Volfová" width="1203" height="1600" fetchpriority="high" decoding="async"></figure>
-        <div class="u-top"><span>Vedení · výuka · výzkum</span></div>
-        <h1><span class="nm"><small>Ing.</small>Hana Volfová<small>Ph.D.</small></span><span class="tt">Dva světy,<br><em>jedna expertíza</em></span></h1>
+        <h1><span class="nm"><small>Ing.</small>Hana Volfová,<small>Ph.D.</small></span><span class="tt">Dva světy,<br><em>jedna expertíza</em></span></h1>
         <div class="u-data"><p>Vysokou školu znám z vedení týmu i z výuky. Umím převést strategii do konkrétních projektů, domluvit se s lidmi napříč školou a dotáhnout s nimi změny do praxe.</p></div>
       </div>
       <i class="join" aria-hidden="true"></i>
@@ -1777,6 +1800,8 @@ window.czNbsp = function (root) {
 };
 czNbsp(document.body);
 addEventListener('load', () => czNbsp(document.body));
+
+(function(){const b=document.getElementById('thm');if(!b)return;b.addEventListener('click',()=>{const h=document.documentElement;const t=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=t;try{localStorage.setItem('hv-theme',t)}catch(e){}});})();
 </script>
 </body>
 </html>
