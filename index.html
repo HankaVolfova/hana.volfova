@@ -211,7 +211,7 @@ html[data-theme="light"] ::selection{color:#fff}
 .scene .w2{right:0;transform:translate3d(var(--rx,-22px),0,0)}
 .scene .w1 .wc{opacity:var(--b,0);transform:translateY(calc((1 - var(--b,0)) * 20px))}
 .scene .w2 .wc{opacity:var(--c,0);transform:translateX(calc((1 - var(--c,0)) * 30px))}
-.scene .seam{display:block;position:absolute;left:50%;top:var(--dy,50%);z-index:4;width:var(--dw,12px);height:var(--dh,12px);transform:translate(-50%,-50%);background:radial-gradient(closest-side,#E7A6DC 0%,#B43AA4 38%,rgba(140,30,127,.75) 62%,rgba(140,30,127,0) 100%);pointer-events:none}
+.scene .seam{display:block;position:absolute;left:var(--dx,50%);top:var(--dy,50%);z-index:4;width:var(--dw,12px);height:var(--dh,12px);transform:translate(-50%,-50%);background:radial-gradient(closest-side,#E7A6DC 0%,#B43AA4 38%,rgba(140,30,127,.75) 62%,rgba(140,30,127,0) 100%);pointer-events:none}
 .scene .seam::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--dw,12px) * 9 + 40px);height:100%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(140,30,127,.42),rgba(140,30,127,.12) 55%,transparent);filter:blur(10px)}
 .scene .seam-down{display:block;position:absolute;left:50%;top:100%;width:5px;height:44svh;margin-left:-2.5px;background:radial-gradient(50% 100% at 50% 0%,#B43AA4,rgba(140,30,127,.6) 40%,transparent);filter:blur(.6px);transform-origin:top;transform:scaleY(var(--d,0))}
 .scene .hint{display:flex;position:absolute;left:50%;bottom:clamp(14px,3vh,28px);transform:translateX(-50%);align-items:center;gap:10px;font-size:.85rem;color:var(--mut);opacity:var(--u,1);white-space:nowrap}
@@ -1137,10 +1137,15 @@ function scene() {
   st.setProperty('--u', u.toFixed(3)); st.setProperty('--s', s.toFixed(3));
   stage.classList.toggle('u-front', u > .5);
   const H = stage.offsetHeight, k = io(seg(p, .05, .3));
-  const uni = $('.unified', stage), dv = $('.u-data', uni), y0 = uni.offsetTop + dv.offsetTop;
-  st.setProperty('--dy', (y0 + (H / 2 - y0) * k).toFixed(2) + 'px');
-  st.setProperty('--dw', (14 - 8 * k).toFixed(2) + 'px');
-  st.setProperty('--dh', (14 + (H * 1.18 - 14) * k).toFixed(2) + 'px');
+  const uni = $('.unified', stage), em = $('.tt em', uni), sr = stage.getBoundingClientRect();
+  let x0 = stage.offsetWidth / 2, y0 = H / 2;
+  if (em) { const rg = document.createRange(); rg.selectNodeContents(em); const rs = rg.getClientRects(), r = rs[rs.length - 1]; if (r) { x0 = r.right - sr.left + Math.max(14, r.height * .22); y0 = r.top - sr.top + r.height * .68; } }
+  const km = io(seg(p, .005, .085));
+  st.setProperty('--dx', (x0 + (stage.offsetWidth / 2 - x0) * km).toFixed(2) + 'px');
+  st.setProperty('--dy', (y0 + (H / 2 - y0) * km).toFixed(2) + 'px');
+  const kg = io(seg(p, .07, .3));
+  st.setProperty('--dw', (14 - 8 * kg).toFixed(2) + 'px');
+  st.setProperty('--dh', (14 + (H * 1.18 - 14) * kg).toFixed(2) + 'px');
   st.setProperty('--b', b.toFixed(3)); st.setProperty('--c', c.toFixed(3)); st.setProperty('--d', d.toFixed(3));
   intro.style.setProperty('--s', s.toFixed(3)); intro.style.setProperty('--u', u.toFixed(3));
 }
