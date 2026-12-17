@@ -94,7 +94,7 @@ html[data-theme="light"] .hw-kw{filter:none}
 html[data-theme="light"] .unified .nm{background:linear-gradient(100deg,#7A1A6F,#A8329A 60%,#8C1E7F);-webkit-background-clip:text;background-clip:text}
 html[data-theme="light"] ::selection{color:#fff}
 </style>
-<script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('hv-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
+<script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('hv-theme')}catch(e){}if(t!=='light')t='dark';document.documentElement.dataset.theme=t})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Přeskočit na obsah</a>
