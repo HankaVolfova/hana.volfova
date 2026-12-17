@@ -630,9 +630,9 @@ html.tl-on .tl:not(.in) .tlb{transform:scaleX(0)}
 @media print{.amb{display:none}}
 .d-ph{display:flex;gap:clamp(10px,1.4vw,18px);margin:0 0 clamp(40px,5vw,64px)}
 .d-ph figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:var(--sf)}
-.d-ph img{display:block;width:100%;height:auto;filter:grayscale(.45) saturate(.75) brightness(.92);transition:filter .8s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.d-ph img,.d-ph video{display:block;width:100%;height:auto;filter:grayscale(.45) saturate(.75) brightness(.92);transition:filter .8s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .d-ph figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(140,30,127,.12),rgba(18,13,20,.35));mix-blend-mode:multiply;transition:opacity .8s;pointer-events:none}
-.d-ph figure:hover img{filter:none;transform:scale(1.02)}.d-ph figure:hover::after{opacity:0}
+.d-ph figure:hover img,.d-ph figure:hover video{filter:none;transform:scale(1.02)}.d-ph figure:hover::after{opacity:0}
 @media (max-width:760px){.d-ph{flex-direction:column}.d-ph figure{flex:none!important}}
 .od{margin:0 0 clamp(48px,6vw,80px);display:grid;gap:clamp(40px,5vw,72px)}
 .od h3{font:300 clamp(1.36rem,2.24vw,1.92rem)/1.1 var(--serif);margin-bottom:26px}.od h3 em{font-style:italic;color:var(--ach)}
@@ -1261,10 +1261,10 @@ const P = {
     1050
    ],
    [
-    "img/p-odd-ruce.webp",
+    "img/p-odd-ruce.mp4",
     "Společný záběr z akce školy",
-    1800,
-    1013
+    1280,
+    720
    ]
   ],
   "bg": "img/p-fenix.webp",
@@ -1454,7 +1454,7 @@ function render(slug) {
       <div class="d-top"><div><h2 id="dT" tabindex="-1">${esc(p.title)}</h2></div><p>${esc(p.lead)}</p></div>
 <div class="rr${p.steps.length === 1 ? ' one' : ''}">${p.steps.map(([h, t]) => `<section><h3>${esc(h)}</h3><p>${fmt(t)}</p></section>`).join('')}</div>
       ${p.extra ? (EXTRA[p.extra] || '') : ''}
-      ${p.ph ? `<div class="d-ph">${p.ph.map(([src, alt, w, h]) => `<figure style="flex:${(w / h).toFixed(3)}"><img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></figure>`).join('')}</div>` : ''}
+      ${p.ph ? `<div class="d-ph">${p.ph.map(([src, alt, w, h]) => `<figure style="flex:${(w / h).toFixed(3)}">${/\.mp4$/.test(src) ? `<video src="${src}" poster="${src.replace(/\.mp4$/, '.webp')}" width="${w}" height="${h}" muted loop playsinline preload="metadata" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} aria-label="${esc(alt)}"></video>` : `<img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`}</figure>`).join('')}</div>` : ''}
       <div class="d-next"><span style="color:var(--mut)">Další</span><a href="#${nx}" data-proj="${nx}">${esc(P[nx].title)} →</a></div>
     </div>`;
   $('#back').addEventListener('click', goBack);
