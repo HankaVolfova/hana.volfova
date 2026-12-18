@@ -1301,6 +1301,12 @@ addEventListener('scroll', () => {
   if (!sceneTick) { sceneTick = true; requestAnimationFrame(scene); }
 }, { passive: true });
 addEventListener('resize', () => requestAnimationFrame(scene));
+{ const re = () => requestAnimationFrame(scene);
+  if (document.fonts) { document.fonts.ready.then(re); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', re); }
+  addEventListener('load', re);
+  ['transitionend','animationend'].forEach(ev => stage && stage.addEventListener(ev, re, true));
+  const t0 = performance.now(); const loop = () => { scene(); if (performance.now() - t0 < 3000) requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(re); const t = $('#stage .unified .tt'); if (t) ro.observe(t); } }
 const nav = $('#nav'), mb = $('#mb');
 mb.addEventListener('click', () => { const o = !nav.classList.contains('open'); nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); });
 nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
